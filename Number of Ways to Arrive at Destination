@@ -1,0 +1,51 @@
+class Solution {
+public:
+    int countPaths(int n, vector<vector<int>>& roads) 
+    {
+        long long MOD=1e9 + 7;
+        vector<vector<pair<int,long long>>>adj(n);
+        for(auto road:roads)
+        {
+            int u=road[0];
+            int v=road[1];
+            long long wt=road[2];
+            adj[u].push_back({v,wt});
+            adj[v].push_back({u,wt});
+        }
+        vector<long long>dist(n,LONG_MAX);
+         vector<long long>ways(n,0);
+        priority_queue<pair<long long,int>,vector<pair<long long,int>>,greater<pair<long long,int>>>pq;
+
+        dist[0]=0;
+        ways[0]=1;
+        pq.push({0,0});
+
+        while(!pq.empty())
+        {
+            long long d=pq.top().first;
+            int node=pq.top().second;
+            pq.pop();
+            if(d>dist[node])
+            continue;
+
+            for(auto nei:adj[node])
+            {
+                int neinode=nei.first;
+                long long wt=nei.second;
+
+                if(d+wt<dist[neinode])
+                {
+                    dist[neinode]=d+wt;
+                    ways[neinode]=ways[node];
+                    pq.push({dist[neinode],neinode});
+                }
+                else if(d+wt==dist[neinode])
+               {
+                ways[neinode]=(ways[neinode]+ways[node])%MOD;
+               }
+            }
+        }
+        return ways[n-1]%MOD;
+
+    }
+};
