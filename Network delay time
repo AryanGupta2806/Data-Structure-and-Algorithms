@@ -1,0 +1,56 @@
+class Solution {
+public:
+    int networkDelayTime(vector<vector<int>>& times, int n, int k) 
+    {
+        vector<vector<pair<int,int>>>adj(n+1);
+        for(auto i:times)
+        adj[i[0]].push_back({i[1],i[2]});
+            priority_queue<pair<int,int>,vector<pair<int,int>>,greater<pair<int,int>>>pq;
+            vector<int>result(n+1,INT_MAX);
+
+            result[k]=0;
+            pq.push({0,k});
+
+            while(!pq.empty())
+            {
+                int  d=pq.top().first;
+                int  node=pq.top().second; 
+                pq.pop();
+                
+                if(d>result[node])
+                {
+                    continue;
+                }
+
+                for(auto nei:adj[node])
+                {
+                    int neinode=nei.first;
+                    int wt=nei.second;
+
+                    if(d+wt<result[neinode])
+                    {
+                        result[neinode]=d+wt;
+                        pq.push({d+wt,neinode});
+                    }
+                }
+
+
+
+            }
+        
+            int time=0;
+            for(int i=1;i<=n;i++)
+            {
+                if(result[i]==INT_MAX)
+                return -1;
+            time=max(time,result[i]);
+            }
+
+
+           return time;
+
+        
+        
+        
+    }
+};
