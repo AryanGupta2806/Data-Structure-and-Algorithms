@@ -1,0 +1,40 @@
+class MyDSU 
+{
+   vector<int>parent;
+   vector<int>size;
+
+  public:
+    MyDSU(int n):parent(n),size(n,1)
+    {
+       for(int i=0;i<n;++i)
+       parent[i]=i;
+    }
+
+    int find(int x) {
+        if(parent[x]!=x)
+        parent[x]=find(parent[x]);
+        return parent[x];
+    }
+
+        
+    void unionSet(int x, int y)
+    {
+        int rootx=find(x);
+        int rooty=find(y);
+        
+        if(rootx==rooty)
+        return;
+        
+        if(size[rootx]<size[rooty])
+        {
+        parent[rootx]=rooty;
+        size[rooty]+=size[rootx];
+        }
+        else
+        {
+             parent[rooty]=rootx;
+        size[rootx]+=size[rooty];
+        }
+     
+    }
+};
