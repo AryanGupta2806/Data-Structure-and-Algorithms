@@ -1,0 +1,56 @@
+class DSU{    
+
+vector<int>parent;
+vector<int>rank;
+public: 
+DSU(int n)
+{
+    parent.resize(n+1);
+    rank.resize(n+1,0);
+    for(int i=0;i<=n;++i)
+    {
+        parent[i]=i;
+    }
+}
+  int find(int x)
+  {
+    if(parent[x]!=x)
+    {
+        parent[x]=find(parent[x]);
+    }
+    return parent[x];
+  }
+  bool unite(int x,int y)
+  {
+    int rootx=find(x);
+     int rooty=find(y);
+
+     if(rootx==rooty)
+     return false;
+
+     if(rank[rootx]<rank[rooty])
+     parent[rootx]=rooty;
+     else if(rank[rootx]>rank[rooty])
+     parent[rooty]=rootx;
+     else
+     {
+        parent[rooty]=rootx;
+        rank[rootx]++;
+     }
+     return true;
+  }
+};
+class Solution {
+    public:
+    vector<int> findRedundantConnection(vector<vector<int>>& edges) {
+    int n=edges.size();
+    DSU dsu(n);
+    for(auto&edge : edges)
+    {
+        if(!dsu.unite(edge[0],edge[1]))
+        return edge;
+    } 
+    return {};
+        
+    }
+};
