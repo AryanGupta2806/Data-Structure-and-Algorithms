@@ -1,0 +1,60 @@
+class Solution {
+public:
+struct Dsu{
+    vector<int>parent;
+    vector<int>size;
+    Dsu(int n)
+    {
+        parent.resize(n);
+        size.resize(n,1);
+        iota(parent.begin(),parent.end(),0);
+    }
+    int find(int node)
+    {
+        if(node==parent[node])
+        return node;
+
+        return parent[node]=find(parent[node]);
+
+    }
+    void unionbysize(int u,int v)
+    {
+        int rootu=find(u);
+        int rootv=find(v);
+        if(rootu==rootv)
+        return;
+
+        if(size[rootu]<size[rootv])
+        {
+            parent[rootu]=rootv;
+            size[rootv]+=size[rootu];
+        }
+        else
+        {
+            parent[rootv]=rootu;
+            size[rootu]+=size[rootv];
+        }
+
+    }
+};
+    bool equationsPossible(vector<string>& equations)
+     {
+        Dsu dsu(26);
+        for(const string& eq:equations)
+        {
+            if(eq[1]=='=')
+            dsu.unionbysize(eq[0]-'a',eq[3]-'a');
+
+        }
+        for(const string& eq:equations)
+        {
+            if(eq[1]=='!' && dsu.find(eq[0]-'a')==dsu.find(eq[3]-'a'))
+            return false;
+            
+
+        }
+        return true;
+
+
+    }
+};
