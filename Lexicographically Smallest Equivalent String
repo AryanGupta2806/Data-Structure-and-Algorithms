@@ -1,0 +1,65 @@
+class Solution {
+public:
+struct Dsu{
+    vector<int>parent;
+    vector<int>size;
+    Dsu(int n)
+    {
+        parent.resize(n);
+        size.resize(n,1);
+        iota(parent.begin(),parent.end(),0);
+    }
+    int find(int node)
+    {
+        if(node==parent[node])
+        return node;
+
+        return parent[node]=find(parent[node]);
+
+    }
+    void unionbysize(int u,int v)
+    {
+        int rootu=find(u);
+        int rootv=find(v);
+        if(rootu==rootv)
+        return;
+
+        if(size[rootu]<size[rootv])
+        {
+            parent[rootu]=rootv;
+            size[rootv]+=size[rootu];
+        }
+        else
+        {
+            parent[rootv]=rootu;
+            size[rootu]+=size[rootv];
+        }
+
+    }
+};
+    string smallestEquivalentString(string s1, string s2, string baseStr)
+    {
+        Dsu dsu(26);
+        for(int i=0;i<s1.size();i++)
+                dsu.unionbysize(s1[i]-'a',s2[i]-'a');
+
+            vector<char>best(26);
+            for(int c=0;c<26;c++)
+            {
+                best[c]=char('a'+c);
+            }
+            for(int c=0;c<26;c++)
+            {
+                int r=dsu.find(c);
+                best[r]=min(best[r],char('a'+c));
+            }
+            for(char& ch:baseStr)
+            {
+                ch=best[dsu.find(ch-'a')];
+
+            }
+        
+            return baseStr;
+        
+    }
+};
