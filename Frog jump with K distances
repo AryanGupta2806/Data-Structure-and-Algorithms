@@ -1,0 +1,31 @@
+class Solution {
+public:
+    int frogJump(vector<int>& heights, int k) 
+    {
+     int n=heights.size();
+     vector<int>dp(n,-1);
+     return solve(n-1,height,dp,k);
+
+    }
+    int sol(int idx,vector<int>& heights,vector<int>&dp,int k)
+    {
+        if(idx==0)
+        return 0;
+
+        if(dp[idx!]=-1)
+        return dp[idx];
+
+        int minstep=INT_MAX;
+
+        for(int j=0;j<=k;j++)
+        {
+            if(idx-j>=0)
+            {
+                int jump=sol(idx-j,heights,dp,k)+abs(heights[idx]-heights[idx-j]);
+                minstep=min(minstep,jump);
+            }
+        }
+
+        return dp[idx]=minstep;
+    }
+};
